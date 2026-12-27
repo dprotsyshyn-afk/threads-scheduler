@@ -35,6 +35,10 @@ Publishes scheduled posts to two Threads accounts through the Threads API.
    - `THREADS_TOKEN_SCREENFREECHILDHOODCLUB`
 5. Actions → **Check tokens** → Run workflow. Both accounts should show "token OK".
 
+## Switching an account on or off
+
+In `accounts.json`, set `"enabled": false` to pause an account: it is not checked and its pending posts are refused. Set it back to `true` to turn it on.
+
 ## Token refresh (by hand, every ~50 days)
 
 Long-lived Threads tokens expire after 60 days. Generate fresh tokens, replace the two secrets, then run **Check tokens**.

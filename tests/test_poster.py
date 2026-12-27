@@ -128,6 +128,21 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertTrue(all(p.get("status", "pending") == "pending" for p in self.read_queue()))
 
+    def test_switched_off_account(self):
+        accounts = dict(ACCOUNTS)
+        accounts["screenfreechildhoodclub"] = {"token_secret": "TOK_B", "enabled": False}
+        (self.root / "accounts.json").write_text(json.dumps(accounts))
+        self.write_queue([
+            {"id": "off", "account": "screenfreechildhoodclub", "scheduled_at": iso(timedelta(minutes=-1)), "text": "hi"},
+        ])
+        api, calls = self.fake_api({"a": "sendthistoaparent", "b": "screenfreechildhoodclub"})
+        with mock.patch.object(poster, "api", api):
+            self.assertEqual(poster.run(dry_run=False), 1)
+            self.assertEqual(calls, [])
+            self.write_queue([])
+            self.assertEqual(poster.check(), 0)
+        self.assertEqual([c[1] for c in calls], ["me"])
+
     def test_emoji_counts_bytes(self):
         self.assertEqual(poster.text_length("ab"), 2)
         self.assertEqual(poster.text_length("😀"), 4)

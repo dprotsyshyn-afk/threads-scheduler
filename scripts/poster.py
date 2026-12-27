@@ -74,6 +74,10 @@ def parse_time(value, post_id):
     return dt.astimezone(timezone.utc)
 
 
+def active(accounts):
+    return {name: cfg for name, cfg in accounts.items() if cfg.get("enabled", True)}
+
+
 def validate_post(post, accounts, seen_ids):
     pid = post.get("id")
     if not pid:
@@ -84,6 +88,8 @@ def validate_post(post, accounts, seen_ids):
     if post.get("account") not in accounts:
         raise PostError(f"{pid}: unknown account '{post.get('account')}'")
     status = post.get("status", "pending")
+    if status == "pending" and not accounts[post["account"]].get("enabled", True):
+        raise PostError(f"{pid}: account '{post['account']}' is switched off in accounts.json")
     if status not in ALLOWED_STATUSES:
         raise PostError(f"{pid}: unknown status '{status}'")
     parse_time(post.get("scheduled_at"), pid)
@@ -240,7 +246,10 @@ def run(dry_run):
 def check():
     accounts = load_json(ACCOUNTS)
     failures = 0
-    for account in accounts:
+    for name in accounts:
+        if name not in active(accounts):
+            print(f"@{name}: switched off, not checked")
+    for account in active(accounts):
         try:
             user_id, _ = whoami(account, accounts)
             print(f"@{account}: token OK (user id {user_id})")

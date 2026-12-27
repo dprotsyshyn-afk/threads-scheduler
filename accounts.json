@@ -1,10 +1,12 @@
 {
   "sendthistoaparent": {
     "theme": "memes + kid quotes",
-    "token_secret": "THREADS_TOKEN_SENDTHISTOAPARENT"
+    "token_secret": "THREADS_TOKEN_SENDTHISTOAPARENT",
+    "enabled": true
   },
   "screenfreechildhoodclub": {
     "theme": "screen-free ideas",
-    "token_secret": "THREADS_TOKEN_SCREENFREECHILDHOODCLUB"
+    "token_secret": "THREADS_TOKEN_SCREENFREECHILDHOODCLUB",
+    "enabled": false
   }
 }
