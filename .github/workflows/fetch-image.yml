@@ -1,0 +1,50 @@
+name: Fetch image into repo
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Direct image URL (free-license source)"
+        required: true
+      filename:
+        description: "Name to save under images/, e.g. 2026-12-27-toys.jpg"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check
+        env:
+          URL: ${{ inputs.url }}
+          NAME: ${{ inputs.filename }}
+        run: |
+          case "$NAME" in
+            */*|..*|"") echo "Bad filename" >&2; exit 1 ;;
+            *.jpg|*.jpeg|*.png) ;;
+            *) echo "Filename must end in .jpg, .jpeg or .png" >&2; exit 1 ;;
+          esac
+          curl -fsSL --max-filesize 8388608 -o "images/$NAME" "$URL"
+          type=$(file -b --mime-type "images/$NAME")
+          echo "Downloaded: $type, $(stat -c %s "images/$NAME") bytes"
+          case "$type" in
+            image/jpeg|image/png) ;;
+            *) echo "Not a JPEG or PNG" >&2; rm -f "images/$NAME"; exit 1 ;;
+          esac
+      - name: Commit
+        env:
+          NAME: ${{ inputs.filename }}
+        run: |
+          git config user.name "threads-poster"
+          git config user.email "threads-poster@users.noreply.github.com"
+          git add "images/$NAME"
+          git commit -m "Add image $NAME"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
