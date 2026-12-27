@@ -7,5 +7,13 @@
     "status": "posted",
     "posted_at": "2026-12-27T15:59:05.635535+00:00",
     "threads_media_id": "18351853453257113"
+  },
+  {
+    "id": "2026-12-27-sendthis-test-2-image",
+    "account": "sendthistoaparent",
+    "scheduled_at": "2026-12-27T18:12:23+02:00",
+    "text": "My toddler the moment I start speaking to another adult:\n\n(via @indoor_mom)",
+    "image": "images/2026-12-27-toddler-another-adult.jpg",
+    "status": "pending"
   }
 ]
