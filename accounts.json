@@ -1,0 +1,10 @@
+{
+  "sendthistoaparent": {
+    "theme": "memes + kid quotes",
+    "token_secret": "THREADS_TOKEN_SENDTHISTOAPARENT"
+  },
+  "screenfreechildhoodclub": {
+    "theme": "screen-free ideas",
+    "token_secret": "THREADS_TOKEN_SCREENFREECHILDHOODCLUB"
+  }
+}

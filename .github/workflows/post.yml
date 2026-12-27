@@ -1,0 +1,59 @@
+name: Post due Threads posts
+
+on:
+  schedule:
+    # Every 15 minutes, off the top of the hour (GitHub delays runs most at :00).
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would be posted"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-poster
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish due posts
+        env:
+          THREADS_TOKEN_SENDTHISTOAPARENT: ${{ secrets.THREADS_TOKEN_SENDTHISTOAPARENT }}
+          THREADS_TOKEN_SCREENFREECHILDHOODCLUB: ${{ secrets.THREADS_TOKEN_SCREENFREECHILDHOODCLUB }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/poster.py --dry-run
+          else
+            python scripts/poster.py
+          fi
+
+      - name: Save statuses back to the queue
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name "threads-poster"
+          git config user.email "threads-poster@users.noreply.github.com"
+          if git diff --quiet posts/queue.json; then
+            echo "Queue unchanged"
+            exit 0
+          fi
+          git add posts/queue.json
+          git commit -m "Update post statuses [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          echo "Could not push status update" >&2
+          exit 1
