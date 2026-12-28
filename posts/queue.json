@@ -34,7 +34,9 @@
     "scheduled_at": "2026-12-28T15:00:00+02:00",
     "text": "The untouched toys my daughter got last Christmas watching her get new toys:",
     "image": "images/2026-12-28-untouched-toys.jpg",
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-28T13:44:28.318109+00:00",
+    "threads_media_id": "18140247238670751"
   },
   {
     "id": "2026-12-28-sendthis-pondipop",
