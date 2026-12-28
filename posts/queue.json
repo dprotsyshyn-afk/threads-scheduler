@@ -24,7 +24,9 @@
     "scheduled_at": "2026-12-28T12:00:00+02:00",
     "text": "Employer: “I hope everyone had a restful weekend!”\nParents of babies and toddlers:",
     "image": "images/2026-12-28-restful-weekend.jpg",
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-28T10:39:36.647719+00:00",
+    "threads_media_id": "18125766697990457"
   },
   {
     "id": "2026-12-28-sendthis-2",
