@@ -54,6 +54,8 @@
     "scheduled_at": "2026-12-28T22:00:00+02:00",
     "text": "My toddler when I offer her favorite snack that I just bought in bulk:",
     "image": "images/2026-12-28-bulk-snack.jpg",
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-28T20:02:22.495473+00:00",
+    "threads_media_id": "18145984033726866"
   }
 ]
