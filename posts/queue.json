@@ -64,7 +64,9 @@
     "scheduled_at": "2026-12-29T12:00:00+02:00",
     "text": "Me when my daughter asks to eat a chocolate with her breakfast during the liminal time between Christmas and the New Year:",
     "image": "images/2026-12-29-chocolate-breakfast.jpg",
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-29T10:55:09.874628+00:00",
+    "threads_media_id": "17952528438364221"
   },
   {
     "id": "2026-12-29-sendthis-2",
