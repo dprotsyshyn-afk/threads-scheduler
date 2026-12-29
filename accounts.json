@@ -7,6 +7,6 @@
   "screenfreechildhoodclub": {
     "theme": "screen-free ideas",
     "token_secret": "THREADS_TOKEN_SCREENFREECHILDHOODCLUB",
-    "enabled": false
+    "enabled": true
   }
 }
