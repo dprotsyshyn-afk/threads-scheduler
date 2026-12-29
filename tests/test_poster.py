@@ -104,6 +104,7 @@ class QueueTest(unittest.TestCase):
         create = [c for c in calls if c[1].endswith("/threads")][0]
         self.assertEqual(create[2]["media_type"], "IMAGE")
         self.assertEqual(create[2]["image_url"], "https://raw.githubusercontent.com/o/r/abc/images/a.png")
+        self.assertNotIn("topic_tag", create[2])
 
     def test_too_late_is_skipped(self):
         self.write_queue([
@@ -148,7 +149,7 @@ class QueueTest(unittest.TestCase):
             (self.root / "images" / n).write_bytes(b"fake")
         self.write_queue([
             {"id": "car", "account": "screenfreechildhoodclub", "scheduled_at": iso(timedelta(minutes=-1)),
-             "text": "caption", "images": ["images/s1.jpg", "images/s2.jpg", "images/s3.jpg"]},
+             "text": "caption", "topic": "Parenting Threads", "images": ["images/s1.jpg", "images/s2.jpg", "images/s3.jpg"]},
         ])
         counter = {"n": 0}
         calls = []
@@ -173,7 +174,8 @@ class QueueTest(unittest.TestCase):
             self.assertEqual(item["is_carousel_item"], "true")
             self.assertEqual(item["image_url"], f"https://raw.githubusercontent.com/o/r/abc/images/{name}.jpg")
             self.assertNotIn("text", item)
-        self.assertEqual(creates[3], {"media_type": "CAROUSEL", "children": "c1,c2,c3", "text": "caption"})
+            self.assertNotIn("topic_tag", item)
+        self.assertEqual(creates[3], {"media_type": "CAROUSEL", "children": "c1,c2,c3", "text": "caption", "topic_tag": "Parenting Threads"})
         publish = [c for c in calls if c[1].endswith("/threads_publish")][0]
         self.assertEqual(publish[2], {"creation_id": "c4"})
         self.assertEqual(self.read_queue()[0]["status"], "posted")
@@ -185,11 +187,13 @@ class QueueTest(unittest.TestCase):
             {"id": "missing", "images": ["images/s1.jpg", "images/nope.jpg"]},
             {"id": "both", "image": "images/s1.jpg", "images": ["images/s1.jpg", "images/s1.jpg"]},
             {"id": "many", "images": ["images/s1.jpg"] * 21},
+            {"id": "dot", "text": "hi", "topic": "Mr. Rogers"},
+            {"id": "long", "text": "hi", "topic": "x" * 51},
         ]
         for b in bad:
             b.update(account="screenfreechildhoodclub", scheduled_at=iso(timedelta(minutes=-1)))
         errors = poster.validate_queue(bad, ACCOUNTS)
-        self.assertEqual(len(errors), 4)
+        self.assertEqual(len(errors), 6)
 
     def test_emoji_counts_bytes(self):
         self.assertEqual(poster.text_length("ab"), 2)

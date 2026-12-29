@@ -58,3 +58,7 @@ Use `"images"` (a list of 2-20 JPEG/PNG paths) instead of `"image"`. The text go
 ```
 
 Slides for @screenfreechildhoodclub are made with `scripts/render_carousel.py spec.json` (cover from a Figma image + bullet slides, Poppins from `fonts/`, OFL licence in `fonts/OFL.txt`). It stops instead of rendering a slide whose text doesn't fit or uses a character the font lacks.
+
+## Topics
+
+Add `"topic": "Parenting Threads"` to any post (text, image or carousel) to set its Threads topic (`topic_tag`, 1-50 characters, no "." or "&"; one topic per post).

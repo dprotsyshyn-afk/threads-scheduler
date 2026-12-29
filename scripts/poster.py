@@ -106,6 +106,10 @@ def validate_post(post, accounts, seen_ids):
         raise PostError(f"{pid}: needs text, an image, or both")
     if text_length(text) > TEXT_LIMIT:
         raise PostError(f"{pid}: text is {text_length(text)} characters (counting emoji bytes), limit {TEXT_LIMIT}")
+    topic = post.get("topic")
+    if topic is not None:
+        if not isinstance(topic, str) or not 1 <= len(topic) <= 50 or "." in topic or "&" in topic:
+            raise PostError(f"{pid}: topic must be 1-50 characters without '.' or '&'")
     for img in ([image] if image else []) + (images or []):
         path = ROOT / img
         if not path.is_file():
@@ -194,6 +198,8 @@ def publish(post, user_id, token):
         params = {"media_type": "CAROUSEL", "children": ",".join(children)}
         if post.get("text"):
             params["text"] = post["text"]
+        if post.get("topic"):
+            params["topic_tag"] = post["topic"]
         container = api("POST", f"{user_id}/threads", token, params)
         cid = container["id"]
         wait_for_container(cid, token)
@@ -208,6 +214,8 @@ def publish(post, user_id, token):
     else:
         params["media_type"] = "TEXT"
         params["text"] = post["text"]
+    if post.get("topic"):
+        params["topic_tag"] = post["topic"]
     container = api("POST", f"{user_id}/threads", token, params)
     cid = container["id"]
     wait_for_container(cid, token)
