@@ -93,5 +93,22 @@
     "text": "My kids can detect a weak Wi-Fi signal from three rooms away, but can't detect that we're running out of milk.",
     "image": "images/2026-12-29-milk-jug.jpg",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-29-screenfree-test-carousel",
+    "account": "screenfreechildhoodclub",
+    "scheduled_at": "2026-12-29T18:55:00+02:00",
+    "text": "7 zero-prep, screen-free ideas for ages 2–5. No shopping, no setup. Which one are you trying first?",
+    "images": [
+      "images/2026-12-29-screenfree-1/01-cover.jpg",
+      "images/2026-12-29-screenfree-1/02.jpg",
+      "images/2026-12-29-screenfree-1/03.jpg",
+      "images/2026-12-29-screenfree-1/04.jpg",
+      "images/2026-12-29-screenfree-1/05.jpg",
+      "images/2026-12-29-screenfree-1/06.jpg",
+      "images/2026-12-29-screenfree-1/07.jpg",
+      "images/2026-12-29-screenfree-1/08.jpg"
+    ],
+    "status": "pending"
   }
 ]
