@@ -94,7 +94,9 @@
     "scheduled_at": "2026-12-29T22:00:00+02:00",
     "text": "My kids can detect a weak Wi-Fi signal from three rooms away, but can't detect that we're running out of milk.",
     "image": "images/2026-12-29-milk-jug.jpg",
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-29T20:12:47.994902+00:00",
+    "threads_media_id": "18119205109870443"
   },
   {
     "id": "2026-12-29-screenfree-test-carousel",
