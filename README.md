@@ -46,3 +46,15 @@ Long-lived Threads tokens expire after 60 days. Generate fresh tokens, replace t
 ## Manual run
 
 Actions → **Post due Threads posts** → Run workflow (tick "dry run" to only see what would be posted).
+
+## Carousels (several images in one post)
+
+Use `"images"` (a list of 2-20 JPEG/PNG paths) instead of `"image"`. The text goes on the carousel as its caption.
+
+```json
+{"id": "2026-12-30-screenfree-1", "account": "screenfreechildhoodclub",
+ "scheduled_at": "2026-12-30T12:30:00+02:00", "text": "caption",
+ "images": ["images/2026-12-30-screenfree-1/01-cover.jpg", "images/2026-12-30-screenfree-1/02.jpg"]}
+```
+
+Slides for @screenfreechildhoodclub are made with `scripts/render_carousel.py spec.json` (cover from a Figma image + bullet slides, Poppins from `fonts/`, OFL licence in `fonts/OFL.txt`). It stops instead of rendering a slide whose text doesn't fit or uses a character the font lacks.

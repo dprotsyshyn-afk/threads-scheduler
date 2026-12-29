@@ -34,6 +34,7 @@ MAX_LATE = timedelta(hours=int(os.environ.get("MAX_LATE_HOURS", "6")))
 STATUS_POLL_SECONDS = 10
 STATUS_POLL_TRIES = 18           # up to 3 minutes waiting for a container
 FIRST_WAIT_SECONDS = 30          # docs: wait ~30s on average before publishing
+CAROUSEL_MIN, CAROUSEL_MAX = 2, 20  # Threads API: 2-20 carousel items
 ALLOWED_STATUSES = {"pending", "posted", "failed", "skipped_late"}
 
 
@@ -95,18 +96,24 @@ def validate_post(post, accounts, seen_ids):
     parse_time(post.get("scheduled_at"), pid)
     text = post.get("text", "")
     image = post.get("image")
-    if not text and not image:
+    images = post.get("images")
+    if image and images:
+        raise PostError(f"{pid}: use either 'image' or 'images', not both")
+    if images is not None:
+        if not isinstance(images, list) or not CAROUSEL_MIN <= len(images) <= CAROUSEL_MAX:
+            raise PostError(f"{pid}: 'images' must be a list of {CAROUSEL_MIN}-{CAROUSEL_MAX} images")
+    if not text and not image and not images:
         raise PostError(f"{pid}: needs text, an image, or both")
     if text_length(text) > TEXT_LIMIT:
         raise PostError(f"{pid}: text is {text_length(text)} characters (counting emoji bytes), limit {TEXT_LIMIT}")
-    if image:
-        path = ROOT / image
+    for img in ([image] if image else []) + (images or []):
+        path = ROOT / img
         if not path.is_file():
-            raise PostError(f"{pid}: image '{image}' not found in the repo")
+            raise PostError(f"{pid}: image '{img}' not found in the repo")
         if path.suffix.lower() not in IMAGE_TYPES:
-            raise PostError(f"{pid}: image must be JPEG or PNG")
+            raise PostError(f"{pid}: image '{img}' must be JPEG or PNG")
         if path.stat().st_size > IMAGE_MAX_BYTES:
-            raise PostError(f"{pid}: image is over 8 MB")
+            raise PostError(f"{pid}: image '{img}' is over 8 MB")
 
 
 def validate_queue(queue, accounts):
@@ -177,6 +184,21 @@ def image_url(path):
 
 
 def publish(post, user_id, token):
+    if post.get("images"):
+        children = []
+        for img in post["images"]:
+            item = api("POST", f"{user_id}/threads", token, {
+                "media_type": "IMAGE", "image_url": image_url(img), "is_carousel_item": "true"})
+            wait_for_container(item["id"], token)
+            children.append(item["id"])
+        params = {"media_type": "CAROUSEL", "children": ",".join(children)}
+        if post.get("text"):
+            params["text"] = post["text"]
+        container = api("POST", f"{user_id}/threads", token, params)
+        cid = container["id"]
+        wait_for_container(cid, token)
+        published = api("POST", f"{user_id}/threads_publish", token, {"creation_id": cid})
+        return published["id"]
     params = {}
     if post.get("image"):
         params["media_type"] = "IMAGE"

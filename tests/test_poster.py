@@ -143,6 +143,54 @@ class QueueTest(unittest.TestCase):
             self.assertEqual(poster.check(), 0)
         self.assertEqual([c[1] for c in calls], ["me"])
 
+    def test_carousel_items_then_carousel_then_publish(self):
+        for n in ("s1.jpg", "s2.jpg", "s3.jpg"):
+            (self.root / "images" / n).write_bytes(b"fake")
+        self.write_queue([
+            {"id": "car", "account": "screenfreechildhoodclub", "scheduled_at": iso(timedelta(minutes=-1)),
+             "text": "caption", "images": ["images/s1.jpg", "images/s2.jpg", "images/s3.jpg"]},
+        ])
+        counter = {"n": 0}
+        calls = []
+
+        def api(method, path, token, params=None):
+            calls.append((method, path, params))
+            if path == "me":
+                return {"id": "uid", "username": "screenfreechildhoodclub"}
+            if path.endswith("/threads"):
+                counter["n"] += 1
+                return {"id": f"c{counter['n']}"}
+            if path.startswith("c"):
+                return {"status": "FINISHED"}
+            if path.endswith("/threads_publish"):
+                return {"id": "media-car"}
+            raise AssertionError(path)
+        with mock.patch.object(poster, "api", api):
+            self.assertEqual(poster.run(dry_run=False), 0)
+        creates = [c[2] for c in calls if c[1].endswith("/threads")]
+        self.assertEqual(len(creates), 4)
+        for item, name in zip(creates[:3], ("s1", "s2", "s3")):
+            self.assertEqual(item["is_carousel_item"], "true")
+            self.assertEqual(item["image_url"], f"https://raw.githubusercontent.com/o/r/abc/images/{name}.jpg")
+            self.assertNotIn("text", item)
+        self.assertEqual(creates[3], {"media_type": "CAROUSEL", "children": "c1,c2,c3", "text": "caption"})
+        publish = [c for c in calls if c[1].endswith("/threads_publish")][0]
+        self.assertEqual(publish[2], {"creation_id": "c4"})
+        self.assertEqual(self.read_queue()[0]["status"], "posted")
+
+    def test_carousel_validation(self):
+        (self.root / "images" / "s1.jpg").write_bytes(b"fake")
+        bad = [
+            {"id": "one", "images": ["images/s1.jpg"]},
+            {"id": "missing", "images": ["images/s1.jpg", "images/nope.jpg"]},
+            {"id": "both", "image": "images/s1.jpg", "images": ["images/s1.jpg", "images/s1.jpg"]},
+            {"id": "many", "images": ["images/s1.jpg"] * 21},
+        ]
+        for b in bad:
+            b.update(account="screenfreechildhoodclub", scheduled_at=iso(timedelta(minutes=-1)))
+        errors = poster.validate_queue(bad, ACCOUNTS)
+        self.assertEqual(len(errors), 4)
+
     def test_emoji_counts_bytes(self):
         self.assertEqual(poster.text_length("ab"), 2)
         self.assertEqual(poster.text_length("😀"), 4)
