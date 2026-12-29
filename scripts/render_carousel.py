@@ -7,7 +7,7 @@ Usage:
 Spec:
 {
   "out_dir": "images/2026-12-30-screenfree-1",
-  "cover": {"image": "images/2026-12-30-cover.png",      # Figma-generated, 4:5
+  "cover": {"image": "images/2026-12-30-cover.png",      # Figma-generated, 4:5; omit for a text-only cover
             "kicker": "SAVE THIS FOR A RAINY DAY",
             "headline": "7 zero-prep, screen-free ideas for ages 2-5",
             "sub": "Stuff you already have at home. Swipe."},
@@ -76,31 +76,41 @@ def wrap(draw, text, fnt, maxw):
 
 
 def cover(spec, out):
-    for key in ("image", "headline"):
-        if not spec.get(key):
-            raise SpecError(f"cover needs '{key}'")
+    if not spec.get("headline"):
+        raise SpecError("cover needs 'headline'")
     for key, path in (("kicker", BOLD), ("headline", BOLD), ("sub", REG)):
         check_glyphs(spec.get(key, ""), path)
-    im = Image.open(ROOT / spec["image"]).convert("RGB").resize((W, H), Image.LANCZOS)
+    if spec.get("image"):
+        im = Image.open(ROOT / spec["image"]).convert("RGB").resize((W, H), Image.LANCZOS)
+    else:  # text-only cover: cream background, footer handle
+        im = Image.new("RGB", (W, H), CREAM)
+        ImageDraw.Draw(im).text((LEFT, H - 120), FOOTER, font=font(REG, 30), fill=MUTED)
     d = ImageDraw.Draw(im)
-    y = 90
+    plain = not spec.get("image")
+    hsize, hstep = (100, 118) if plain else (76, 92)
+    ssize, sstep = (40, 54) if plain else (34, 46)
+    lines = wrap(d, spec["headline"], font(BOLD, hsize), RIGHT - LEFT)
+    if len(lines) > (4 if plain else 3):
+        raise SpecError(f"cover headline is {len(lines)} lines, too long: {spec['headline']!r}")
+    sub = wrap(d, spec["sub"], font(REG, ssize), RIGHT - LEFT) if spec.get("sub") else []
+    if len(sub) > 2:
+        raise SpecError("cover sub line is longer than 2 lines")
+    if plain:
+        block = 55 + hstep * len(lines) + (24 + sstep * len(sub) if sub else 0)
+        y = (H - block) // 2 - 40
+    else:
+        y = 90
     if spec.get("kicker"):
-        d.text((LEFT, y), spec["kicker"].upper(), font=font(BOLD, 30), fill=ACC)
-    y = 145
-    lines = wrap(d, spec["headline"], font(BOLD, 76), RIGHT - LEFT)
-    if len(lines) > 3:
-        raise SpecError(f"cover headline is {len(lines)} lines, max 3: {spec['headline']!r}")
+        d.text((LEFT, y), spec["kicker"].upper(), font=font(BOLD, 34 if plain else 30), fill=ACC)
+    y += 55
     for ln in lines:
-        d.text((LEFT, y), ln, font=font(BOLD, 76), fill=INK)
-        y += 92
-    if spec.get("sub"):
-        sub = wrap(d, spec["sub"], font(REG, 34), RIGHT - LEFT)
-        if len(sub) > 2:
-            raise SpecError("cover sub line is longer than 2 lines")
-        y += 20
+        d.text((LEFT, y), ln, font=font(BOLD, hsize), fill=INK)
+        y += hstep
+    if sub:
+        y += 24
         for ln in sub:
-            d.text((LEFT, y), ln, font=font(REG, 34), fill=INK)
-            y += 46
+            d.text((LEFT, y), ln, font=font(REG, ssize), fill=INK)
+            y += sstep
     im.save(out, quality=92)
 
 
