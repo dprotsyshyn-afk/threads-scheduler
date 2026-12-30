@@ -116,5 +116,87 @@
     "status": "posted",
     "posted_at": "2026-12-29T17:04:11.287340+00:00",
     "threads_media_id": "18121037497838077"
+  },
+  {
+    "id": "2026-12-30-sendthis-1",
+    "account": "sendthistoaparent",
+    "scheduled_at": "2026-12-30T12:00:00+02:00",
+    "text": "The worst part about disciplining toddlers is how ridiculously funny they are",
+    "topic": "Parenting Threads",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-30-sendthis-2",
+    "account": "sendthistoaparent",
+    "scheduled_at": "2026-12-30T15:00:00+02:00",
+    "text": "My parents had a fight the other day. Mom: \"Keep going and I'll take my child and leave!\" I'm the child. I'm 29.",
+    "topic": "Parenting Threads",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-30-sendthis-pondipop",
+    "account": "sendthistoaparent",
+    "scheduled_at": "2026-12-30T19:00:00+02:00",
+    "text": "Winter break, 3pm. Everyone in this house needs 15 minutes of nobody saying \"Mom.\"\n\nSo here's what we made: Pondipop, audio cartoons for kids 3–10. Today's pick is Rosie: free-spirited, cheeky, big-hearted. Press play, put the phone down, and the episode ends on its own. No autoplay, no ads.\n\nQuiet play for them. Warm coffee for you (for once).\nhttps://pondipop.com/?utm_source=threads&utm_medium=organic&utm_campaign=sendthistoaparent",
+    "topic": "Parenting Threads",
+    "image": "images/2026-12-30-pondipop-rosie.jpg",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-30-sendthis-3",
+    "account": "sendthistoaparent",
+    "scheduled_at": "2026-12-30T22:00:00+02:00",
+    "text": "If you're new to toddlers, just let them have the bandaid.",
+    "topic": "Parenting Threads",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-30-screenfree-1",
+    "account": "screenfreechildhoodclub",
+    "scheduled_at": "2026-12-30T12:30:00+02:00",
+    "text": "New Year's Eve with a toddler doesn't have to go till midnight. 5 easy ideas for ages 2–5 with stuff you already have: a noon countdown, paper party hats, a wish jar, balloon keep-up and a flashlight disco. Save it for tomorrow. Which one is your crew doing?",
+    "topic": "Parenting Threads",
+    "images": [
+      "images/2026-12-30-screenfree-1/01-cover.jpg",
+      "images/2026-12-30-screenfree-1/02.jpg",
+      "images/2026-12-30-screenfree-1/03.jpg",
+      "images/2026-12-30-screenfree-1/04.jpg",
+      "images/2026-12-30-screenfree-1/05.jpg",
+      "images/2026-12-30-screenfree-1/06.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-30-screenfree-2",
+    "account": "screenfreechildhoodclub",
+    "scheduled_at": "2026-12-30T16:30:00+02:00",
+    "text": "The 5pm stretch: dinner on the stove and a little one who needs you right now. 6 ways to keep ages 2–5 busy next to you, from a lid match-up to a veggie wash station. One idea is ours (we make it): Pondipop audio cartoons. Press play, put the phone away.\nhttps://pondipop.com/?utm_source=threads&utm_medium=organic&utm_campaign=screenfreechildhoodclub",
+    "topic": "Parenting Threads",
+    "images": [
+      "images/2026-12-30-screenfree-2/01-cover.jpg",
+      "images/2026-12-30-screenfree-2/02.jpg",
+      "images/2026-12-30-screenfree-2/03.jpg",
+      "images/2026-12-30-screenfree-2/04.jpg",
+      "images/2026-12-30-screenfree-2/05.jpg",
+      "images/2026-12-30-screenfree-2/06.jpg",
+      "images/2026-12-30-screenfree-2/07.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-30-screenfree-3",
+    "account": "screenfreechildhoodclub",
+    "scheduled_at": "2026-12-30T20:30:00+02:00",
+    "text": "Sick day at home and zero energy for crafts? 5 zero-prep ideas for ages 2–5 that work from the couch: teddy doctor, a pillow nest of books, window spotting, sticker stories and the whisper game. Save it for the next round of sniffles.",
+    "topic": "Parenting Threads",
+    "images": [
+      "images/2026-12-30-screenfree-3/01-cover.jpg",
+      "images/2026-12-30-screenfree-3/02.jpg",
+      "images/2026-12-30-screenfree-3/03.jpg",
+      "images/2026-12-30-screenfree-3/04.jpg",
+      "images/2026-12-30-screenfree-3/05.jpg",
+      "images/2026-12-30-screenfree-3/06.jpg"
+    ],
+    "status": "pending"
   }
 ]
