@@ -1,0 +1,58 @@
+name: Fetch insights
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back"
+        default: "14"
+  schedule:
+    # Daily, before the morning Threads pack is prepared.
+    - cron: "23 7 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-insights
+  cancel-in-progress: false
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull insights
+        id: pull
+        continue-on-error: true
+        env:
+          THREADS_TOKEN_SENDTHISTOAPARENT: ${{ secrets.THREADS_TOKEN_SENDTHISTOAPARENT }}
+          THREADS_TOKEN_SCREENFREECHILDHOODCLUB: ${{ secrets.THREADS_TOKEN_SCREENFREECHILDHOODCLUB }}
+        run: python scripts/insights.py --days "${{ inputs.days || '14' }}"
+
+      - name: Save report
+        run: |
+          git config user.name "threads-poster"
+          git config user.email "threads-poster@users.noreply.github.com"
+          git add reports/
+          if git diff --cached --quiet; then
+            echo "No report to save"
+          else
+            git commit -m "Insights report [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
+              sleep 5
+            done
+          fi
+
+      - name: Fail if any account had a problem
+        if: steps.pull.outcome == 'failure'
+        run: |
+          echo "Some insights could not be fetched; see the summary above." >&2
+          exit 1
