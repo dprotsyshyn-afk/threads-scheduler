@@ -233,7 +233,9 @@
     "text": "Pretty bold of me to have kids when I hate waking up early, loud noises, cooking, repeating myself, making decisions & being touched constantly. 😩",
     "topic": "Parenting Threads",
     "image": "images/2026-12-31-spongebob-bold.jpg",
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-31T10:36:59.382496+00:00",
+    "threads_media_id": "17885994936548795"
   },
   {
     "id": "2026-12-31-sendthis-2",
@@ -276,7 +278,9 @@
       "images/2026-12-31-screenfree-1/05.jpg",
       "images/2026-12-31-screenfree-1/06.jpg"
     ],
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-31T10:40:57.041390+00:00",
+    "threads_media_id": "18129052687724715"
   },
   {
     "id": "2026-12-31-screenfree-2",
