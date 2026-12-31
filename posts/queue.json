@@ -319,6 +319,8 @@
       "images/2026-12-31-screenfree-3/05.jpg",
       "images/2026-12-31-screenfree-3/06.jpg"
     ],
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2026-12-31T19:14:32.804687+00:00",
+    "threads_media_id": "18048920507837550"
   }
 ]
