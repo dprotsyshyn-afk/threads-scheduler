@@ -342,7 +342,9 @@
     "scheduled_at": "2027-01-02T15:00:00+02:00",
     "text": "Toddler at home: “I don’t want carrots!”\n\nToddler at daycare: “Why yes this mediterranean quinoa salad with roasted root vegetables is quite delectable.”",
     "topic": "Parenting Threads",
-    "status": "pending"
+    "status": "posted",
+    "posted_at": "2027-01-02T13:35:01.829903+00:00",
+    "threads_media_id": "17921197761578000"
   },
   {
     "id": "2027-01-02-sendthis-pondipop",
